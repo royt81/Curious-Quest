@@ -225,3 +225,21 @@
 .sl-cell.finish .sl-cell-num { color: #1b2238; background: #ffe066; }
 
 .sl-end { align-self: center; padding: 3px 9px; font-size: 0.72rem; flex-shrink: 0; }
+
+/* ── Phone fix (Dec 12): top was cut off on tall/folding phones ──
+   Centring + overflow:hidden pushed the top of a too-tall layout off-screen
+   with no way to scroll. Auto margins centre when there is room and start
+   at the top when there isn't; the screen can now scroll. */
+.snakes-screen {
+  justify-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.snakes-screen > * { margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
+/* Side-by-side layout: leave room for the board's left margin (START tile)
+   so the sidebar stays beside the board instead of wrapping underneath. */
+@media (min-width: 761px) {
+  .sl-board-wrap { width: min(100%, calc(100dvh - 140px), calc(100vw - 390px)); }
+}
